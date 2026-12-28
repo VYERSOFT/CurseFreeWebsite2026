@@ -10,6 +10,39 @@ Live at: [cursefreestudios.com](https://cursefreestudios.com)
 
 - `/` — Studio hub: DAMN! IP, Roblox games, community, about
 - `/damn-nation/` — Full game page for DAMN! Nation (iOS/Android)
+- `/privacy/` — Existing game privacy policy
+- `/delete-account/` — Account deletion instructions
+
+## Development
+
+The site uses static HTML, one shared stylesheet, and a small shared JavaScript file. It has no runtime package dependencies or build step. Use Node.js 22 or newer and Python 3 for validation.
+
+```sh
+npm run dev    # http://127.0.0.1:4173
+npm run check  # JavaScript syntax, local links, assets, anchors, and markup
+npm test       # Stats API contract and failure handling
+```
+
+The local server serves the real stats endpoint and applies the Vercel browser security headers, except HTTPS-only settings. It binds only to loopback and does not serve development files. Stop it with Ctrl+C.
+
+## Design and behavior
+
+- The homepage features DAMN! Nation, a filterable Roblox collection, studio information, and both Discord communities.
+- The game library initially shows five games; genre filters and the expansion button reveal the rest. All ten remain accessible when JavaScript is disabled.
+- Live stats are optional, fetched from the same-origin API, and never move cards while someone is browsing. Unavailable data falls back to “Free to play.” Refreshes pause in background tabs.
+- The mobile menu and native screenshot dialog support keyboard dismissal and restore focus. Reduced-motion preferences disable animations and smooth scrolling.
+- Game artwork is served from `assets/images/` as optimized WebP. Original artwork remains in `uploads/`. Fonts and their licenses are local in `assets/fonts/`.
+- Edit page content in the relevant HTML file, shared styling in `assets/site.css`, and interactions in `assets/site.js`. Keep shared navigation/footer changes consistent across all four pages.
+
+## Browser security
+
+`vercel.json` defines the enforced Content Security Policy, HTTPS transport policy, anti-framing, MIME-type protection, referrer policy, and restricted device permissions. All scripts, styles, fonts, images, and browser API calls use the site's own origin. There are no inline event handlers, third-party embeds, analytics scripts, or client-side secrets. Trailer links open YouTube only when a visitor selects them.
+
+The stats API accepts only GET/HEAD, calls a fixed Roblox endpoint with a timeout, validates numeric results, returns generic failures, and uses CDN caching for successful responses. It does not enable cross-origin browser access.
+
+These are application-level protections. Production TLS, account access, firewall/rate-limit settings, and dependency/runtime updates remain deployment responsibilities. Verify the final response headers after deploying; local preview does not establish production configuration or legal compliance.
+
+References: [Vercel security headers](https://vercel.com/docs/cdn-security/security-headers), [MDN Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP).
 
 ## Games
 
@@ -24,6 +57,7 @@ Live at: [cursefreestudios.com](https://cursefreestudios.com)
 | Fit Check! Avatar Catalog Tycoon | Roblox | [Play](https://www.roblox.com/games/17015612954/Fit-Check-Avatar-Catalog-Tycoon) |
 | Chop Tycoon: Titan Attack | Roblox | [Play](https://www.roblox.com/games/139157826076327/Chop-Tycoon-Titan-Attack) |
 | Dress Maker Tycoon | Roblox | [Play](https://www.roblox.com/games/120459240368281/Dress-Maker-Tycoon) |
+| Barber Tycoon | Roblox | [Play](https://www.roblox.com/games/102534103997064/Barber-Tycoon) |
 | PIHH | Roblox | [Play](https://www.roblox.com/games/100823099379132/PIHH) |
 | Cloud Sniper | Roblox | [Play](https://www.roblox.com/games/137999109310745) |
 
@@ -42,7 +76,14 @@ Live at: [cursefreestudios.com](https://cursefreestudios.com)
 ├── index.html              # Main hub page
 ├── damn-nation/
 │   └── index.html          # DAMN! Nation game page
-├── uploads/                # Images and assets
+├── privacy/index.html      # Privacy policy
+├── delete-account/index.html
+├── assets/                 # Shared CSS/JS, fonts, optimized images
+├── api/roblox-stats.js      # Vercel serverless stats proxy
+├── scripts/                # Local preview and static validation
+├── tests/                  # Stats API regression tests
+├── uploads/                # Original artwork and brand assets
+├── vercel.json             # Security headers and legacy redirects
 ├── robots.txt
 └── sitemap.xml
 ```
