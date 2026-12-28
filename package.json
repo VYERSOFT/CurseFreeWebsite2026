@@ -5,10 +5,12 @@
   "description": "The Curse Free Studios website. Static HTML, CSS, and JavaScript with a Vercel stats function.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "build": "npm run check && npm test && node scripts/build.mjs",
+    "sync": "node scripts/sync-site.mjs",
     "test": "node --test tests/*.test.cjs",
     "check": "node --check assets/site.js && node --check api/roblox-stats.js && python3 scripts/check-site.py"
   },
   "engines": {
-    "node": ">=22"
+    "node": "22.x"
   }
 }

@@ -66,6 +66,9 @@ const server = http.createServer(async (req, res) => {
         /^\/(damn-nation|privacy|delete-account)(\/|\/index\.html)?$/.test(
           path,
         ) ||
+        /^\/games\/(carpet-cleaning-simulator|drain-simulator|fit-check)(\/|\/index\.html)?$/.test(
+          path,
+        ) ||
         /^\/(assets|uploads)\//.test(path) ||
         ["/index.html", "/favicon.ico", "/robots.txt", "/sitemap.xml"].includes(
           path,
