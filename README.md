@@ -28,7 +28,7 @@ The local server serves the real stats endpoint and applies the Vercel browser s
 ## Design and behavior
 
 - The homepage features DAMN! Nation, a filterable Roblox collection, studio information, and both Discord communities.
-- The game library initially shows five games; genre filters and the expansion button reveal the rest. All ten remain accessible when JavaScript is disabled.
+- The game library initially shows five games; genre filters and the expansion button reveal the rest. All eight remain accessible when JavaScript is disabled.
 - Live stats are optional, fetched from the same-origin API, and never move cards while someone is browsing. Unavailable data falls back to “Free to play.” Refreshes pause in background tabs.
 - The mobile menu and native screenshot dialog support keyboard dismissal and restore focus. Reduced-motion preferences disable animations and smooth scrolling.
 - Game artwork is served from `assets/images/` as optimized WebP. Original artwork remains in `uploads/`. Fonts and their licenses are local in `assets/fonts/`.
@@ -58,8 +58,6 @@ References: [Vercel security headers](https://vercel.com/docs/cdn-security/secur
 | Chop Tycoon: Titan Attack | Roblox | [Play](https://www.roblox.com/games/139157826076327/Chop-Tycoon-Titan-Attack) |
 | Dress Maker Tycoon | Roblox | [Play](https://www.roblox.com/games/120459240368281/Dress-Maker-Tycoon) |
 | Barber Tycoon | Roblox | [Play](https://www.roblox.com/games/102534103997064/Barber-Tycoon) |
-| PIHH | Roblox | [Play](https://www.roblox.com/games/100823099379132/PIHH) |
-| Cloud Sniper | Roblox | [Play](https://www.roblox.com/games/137999109310745) |
 
 ## Socials
 
