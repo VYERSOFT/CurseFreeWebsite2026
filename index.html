@@ -51,9 +51,9 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/assets/site.css?v=98f54c91ba" />
     <link rel="preload" as="image" href="/assets/images/damn-nation.webp" />
-    <script src="/assets/site.js" defer></script>
+    <script src="/assets/site.js?v=7f352a9e5c" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -86,13 +86,18 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="shell hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow">Independent minds. Unforgettable games.</p>
+            <p class="eyebrow">Independent games. Made in Texas.</p>
             <h1 id="hero-title">GAMES WORTH<span>SWEARING</span>BY.</h1>
             <p class="hero-description">
-              A little chaos. A lot of “one more go.”<br />We make mobile and
-              Roblox games that get under your skin. In a good way.
+              Demon-filled suburbs. Ridiculously clean carpets. Find your next
+              “one more go.”
             </p>
-            <a class="button light" href="#games">Find your next game</a>
+            <div class="button-row hero-actions">
+              <a class="button light" href="#spotlight">Play on mobile</a>
+              <a class="button outline" href="#games"
+                >Explore Roblox <span aria-hidden="true">↗</span></a
+              >
+            </div>
             <div class="hero-platforms" aria-label="Game platforms">
               <span>iOS &amp; Android</span><span>Roblox</span><span>PC</span>
             </div>
@@ -171,7 +176,23 @@
             home.
           </p>
           <div class="button-row">
-            <a class="button" href="/damn-nation/">Enter DAMN! Nation</a
+            <a
+              class="button"
+              href="https://apps.apple.com/us/app/damn-nation/id6695727121"
+              target="_blank"
+              rel="noopener noreferrer"
+              >App Store</a
+            >
+            <a
+              class="button red"
+              href="https://play.google.com/store/apps/details?id=com.cursefreestudios.damnnation"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google Play</a
+            >
+          </div>
+          <div class="spotlight-links">
+            <a class="text-link" href="/damn-nation/">Explore the game</a
             ><a
               class="text-link"
               href="https://www.youtube.com/watch?v=UyS37wbEROQ"
@@ -180,22 +201,43 @@
               >Watch the trailer</a
             >
           </div>
-          <div class="platform-label">Free to play on iOS &amp; Android</div>
+          <div class="platform-label">
+            Free to play · Ads &amp; optional in-app purchases
+          </div>
         </div>
         <a
           class="spotlight-media"
-          href="/damn-nation/"
-          aria-label="Discover DAMN! Nation"
-          ><img
-            src="/assets/images/damn-nation.webp"
-            alt="DAMN! Nation game artwork"
-            width="1600"
-            height="781"
-            loading="lazy"
-            decoding="async"
-          />
+          href="/damn-nation/#screenshots"
+          aria-label="See DAMN! Nation gameplay screenshots"
+          ><div class="gameplay-preview">
+            <img
+              src="/assets/images/screen4.webp"
+              alt="Water-gun combat outside the neighborhood shops"
+              width="561"
+              height="998"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src="/assets/images/screen6.webp"
+              alt="Fighting possessed neighbors inside a house"
+              width="561"
+              height="998"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src="/assets/images/screen3.webp"
+              alt="The treehouse hideout and its glowing vending machine"
+              width="561"
+              height="998"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <div class="spotlight-bottom">
-            <span>ROGUELITE · RETRO CHAOS · MOBILE</span><span>OUT NOW</span>
+            <span>STRAIGHT FROM THE GAME</span
+            ><span>Take a closer look <span aria-hidden="true">↗</span></span>
           </div></a
         >
       </section>
@@ -452,15 +494,6 @@
             >
           </div>
           <div class="library-bottom">
-            <button
-              class="button outline"
-              id="more-games"
-              type="button"
-              aria-controls="game-grid"
-              hidden
-            >
-              Explore all 8 games
-            </button>
             <p id="live-total">Find your next favorite.</p>
             <a
               class="text-link"
@@ -583,7 +616,7 @@
           </nav>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 Curse Free Studios. Made in Texas.</span>
+          <span>© 2027 Curse Free Studios. Made in Texas.</span>
           <div>
             <a href="/privacy/">Privacy policy</a
             ><a href="/delete-account/">Delete your account</a

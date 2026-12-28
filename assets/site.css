@@ -312,6 +312,13 @@ p {
   max-width: 375px;
   margin-bottom: 28px;
 }
+.hero-actions {
+  gap: 12px;
+}
+.hero-actions .outline {
+  color: var(--paper);
+  border-color: #a27d90;
+}
 .hero-platforms {
   display: flex;
   gap: 22px;
@@ -504,11 +511,39 @@ p {
   padding: 22px 22px 0;
   overflow: hidden;
 }
-.spotlight-media > img {
+.spotlight-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 16px;
+}
+.gameplay-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 30px 8px 20px;
+  align-items: center;
+}
+.gameplay-preview img {
   width: 100%;
-  aspect-ratio: 2.048;
-  object-fit: cover;
-  border-radius: 4px;
+  border: 3px solid #554265;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px #0005;
+  transition: transform 0.25s;
+}
+.gameplay-preview img:first-child {
+  transform: translateY(8px) rotate(-6deg);
+}
+.gameplay-preview img:nth-child(2) {
+  transform: translateY(-10px);
+  position: relative;
+  z-index: 1;
+}
+.gameplay-preview img:last-child {
+  transform: translateY(8px) rotate(6deg);
+}
+.spotlight-media:hover .gameplay-preview img:nth-child(2) {
+  transform: translateY(-16px);
 }
 .spotlight-bottom {
   padding: 22px 3px;
@@ -517,6 +552,7 @@ p {
   align-items: center;
   color: #d6cadf;
   font-size: 0.8125rem;
+  gap: 12px;
 }
 .spotlight-bottom span:last-child {
   color: #a9e868;
@@ -619,12 +655,15 @@ p {
   border-radius: 3px;
   font-size: 0.8125rem;
   font-weight: 600;
-  transform: translateY(55px);
-  transition: transform 0.25s;
+  box-shadow: 0 2px 10px #0002;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 .game-card:hover .play-label,
 .game-card:focus-visible .play-label {
-  transform: none;
+  background: var(--ink);
+  color: var(--paper);
 }
 .game-meta {
   display: flex;
@@ -683,9 +722,6 @@ p {
 .library-bottom p {
   font-size: 0.8125rem;
   color: var(--muted);
-}
-.more-games {
-  display: contents;
 }
 .studio {
   display: grid;
@@ -895,6 +931,44 @@ p {
   padding-left: 35px;
   border-left: 1px solid #483750;
 }
+.game-playbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 18px #21191d0d;
+}
+.game-playbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 12px;
+}
+.playbar-title {
+  font: 800 1.6rem/1 var(--display);
+}
+.playbar-title span {
+  display: block;
+  font: 500 0.75rem/1.5 var(--body);
+  margin-top: 4px;
+  color: var(--muted);
+}
+.playbar-gallery {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 12px;
+}
+.playbar-gallery:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.game-playbar .button {
+  min-height: 44px;
+  padding: 10px 22px;
+  font-size: 0.875rem;
+}
 .game-story {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -974,6 +1048,17 @@ p {
   overflow: hidden;
   transition: transform 0.2s;
 }
+.screenshot-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--paper);
+}
 .screenshot:hover {
   transform: translateY(-6px);
 }
@@ -1040,28 +1125,64 @@ p {
   border: 0;
   background: #171025;
   color: var(--paper);
-  padding: 55px 20px 20px;
+  padding: 12px 20px 18px;
   border-radius: 8px;
-  max-width: min(90vw, 700px);
-  max-height: 92dvh;
+  width: min(92vw, 470px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overscroll-behavior: contain;
 }
 .image-dialog::backdrop {
   background: #100916dd;
 }
 .image-dialog img {
-  max-height: 72dvh;
+  max-height: calc(100dvh - 220px);
   width: auto;
   margin: auto;
+  border-radius: 4px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.dialog-toolbar,
+.dialog-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.dialog-toolbar {
+  margin-bottom: 10px;
+}
+.dialog-count {
+  color: #c6bed1;
+  font-size: 0.8125rem;
 }
 .dialog-close {
-  position: absolute;
-  right: 12px;
-  top: 8px;
   border: 0;
   background: none;
   color: white;
   min-height: 44px;
   padding: 8px 16px;
+}
+.dialog-close span {
+  font-size: 1.4rem;
+  margin-left: 8px;
+}
+.dialog-controls {
+  margin-top: 14px;
+}
+.dialog-controls button {
+  border: 1px solid #6f607d;
+  background: transparent;
+  color: var(--paper);
+  min-height: 44px;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+}
+.dialog-controls button:hover,
+.dialog-close:hover {
+  background: #392a49;
 }
 .image-dialog p {
   margin: 12px auto 0;
@@ -1201,7 +1322,7 @@ p {
 }
 @media (max-width: 760px) {
   html {
-    scroll-padding-top: 25px;
+    scroll-padding-top: 92px;
   }
   .site-header {
     height: 78px;
@@ -1261,21 +1382,34 @@ p {
   }
   .hero-inner {
     grid-template-columns: 1fr;
-    gap: 26px;
-    padding-top: 44px;
-    padding-bottom: 35px;
+    gap: 16px;
+    padding-top: 28px;
+    padding-bottom: 30px;
   }
   .hero h1 {
-    font-size: clamp(4.5rem, 13.4vw, 7.5rem);
-    margin-top: 22px;
+    font-size: clamp(3.5rem, 11.6vw, 5.4rem);
+    margin: 18px 0 16px;
     max-width: 620px;
   }
   .hero-description {
-    max-width: 410px;
+    max-width: 34ch;
     font-size: 1rem;
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 420px;
+  }
+  .hero-actions .button {
+    font-size: 0.875rem;
+    padding: 12px 10px;
+    gap: 8px;
+    min-height: 48px;
   }
   .hero-stage {
-    height: clamp(290px, 73vw, 470px);
+    height: clamp(255px, 65vw, 400px);
     margin: 0 15px 0 27px;
   }
   .stage-main {
@@ -1306,7 +1440,7 @@ p {
     padding: 8px;
   }
   .hero-platforms {
-    margin-top: 25px;
+    margin-top: 18px;
   }
   .hero-foot {
     font-size: 0.75rem;
@@ -1353,6 +1487,11 @@ p {
   }
   .spotlight-bottom {
     padding-block: 16px;
+    font-size: 0.6875rem;
+  }
+  .gameplay-preview {
+    gap: 10px;
+    padding: 24px 8px 12px;
   }
   .library-toolbar {
     align-items: start;
@@ -1392,7 +1531,10 @@ p {
     margin-top: 3px;
   }
   .game-card-art .play-label {
-    display: none;
+    bottom: 8px;
+    right: 8px;
+    padding: 6px 9px;
+    font-size: 0.75rem;
   }
   .library-bottom {
     align-items: start;
@@ -1460,6 +1602,20 @@ p {
   .game-info span + span {
     padding-left: 16px;
   }
+  .game-playbar-inner {
+    gap: 12px;
+    padding-block: 10px;
+  }
+  .playbar-title {
+    font-size: 1.3rem;
+  }
+  .playbar-gallery {
+    display: none;
+  }
+  .game-playbar .button {
+    padding-inline: 14px;
+    font-size: 0.8125rem;
+  }
   .game-story {
     grid-template-columns: 1fr;
     gap: 35px;
@@ -1495,12 +1651,18 @@ p {
 }
 @media (max-width: 420px) {
   .hero h1 {
-    font-size: 13.6vw;
+    font-size: 11.6vw;
+  }
+  .hero-actions .button {
+    font-size: 0.8125rem;
+  }
+  .hero-actions .button span {
+    display: none;
   }
   .hero-stage {
     margin-left: 8px;
     margin-right: 5px;
-    height: 300px;
+    height: 270px;
   }
   .stage-main {
     width: 94%;
@@ -1546,6 +1708,17 @@ p {
   }
   .button {
     padding-inline: 19px;
+  }
+  .hero-actions .button {
+    padding-inline: 10px;
+  }
+  .playbar-title {
+    display: none;
+  }
+  .game-playbar .button-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
   .hero .eyebrow {
     font-size: 0.75rem;
@@ -1596,5 +1769,8 @@ p {
   .button:hover,
   .screenshot:hover {
     transform: none;
+  }
+  .spotlight-media:hover .gameplay-preview img:nth-child(2) {
+    transform: translateY(-10px);
   }
 }

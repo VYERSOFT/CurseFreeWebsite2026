@@ -40,24 +40,20 @@ if (menuButton && navigation) {
 
 const filterBar = document.querySelector(".filters");
 const gameGrid = document.querySelector(".game-grid");
-const moreButton = document.querySelector("#more-games");
-if (filterBar && gameGrid && moreButton) {
+if (filterBar && gameGrid) {
   filterBar.hidden = false;
   const cards = [...gameGrid.querySelectorAll(".game-card")];
   let category = "all";
-  let expanded = false;
   const updateGames = () => {
     const matching = cards.filter(
       (card) => category === "all" || card.dataset.category === category,
     );
-    for (const card of cards)
-      card.hidden =
-        !matching.includes(card) ||
-        (category === "all" && !expanded && cards.indexOf(card) >= 5);
-    moreButton.hidden = category !== "all" || expanded;
+    for (const card of cards) card.hidden = !matching.includes(card);
     gameGrid.classList.toggle("filtered", category !== "all");
     document.querySelector("#game-count").textContent =
-      `${matching.filter((card) => !card.hidden).length} of ${matching.length} games`;
+      category === "all"
+        ? `All ${cards.length} games · Free to play`
+        : `${matching.length} ${matching.length === 1 ? "game" : "games"} · Free to play`;
   };
   filterBar.addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
@@ -66,17 +62,6 @@ if (filterBar && gameGrid && moreButton) {
     for (const filter of filterBar.querySelectorAll("button"))
       filter.setAttribute("aria-pressed", String(filter === button));
     updateGames();
-  });
-  moreButton.addEventListener("click", () => {
-    expanded = true;
-    updateGames();
-    cards[5]?.focus({ preventScroll: true });
-    cards[5]?.scrollIntoView({
-      block: "nearest",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
   });
   updateGames();
 }
@@ -168,23 +153,79 @@ if (statsElements.length) {
 
 const imageDialog = document.querySelector("#image-dialog");
 if (imageDialog && typeof imageDialog.showModal === "function") {
+  const screenshots = [...document.querySelectorAll(".screenshot")];
+  const image = imageDialog.querySelector("img");
+  const caption = imageDialog.querySelector("#dialog-caption");
+  const count = imageDialog.querySelector(".dialog-count");
+  let current = 0;
   let opener;
-  document.querySelectorAll(".screenshot").forEach((link) =>
+  const showImage = (index) => {
+    current = (index + screenshots.length) % screenshots.length;
+    const link = screenshots[current];
+    image.src = link.href;
+    image.alt = link.querySelector("img").alt;
+    caption.textContent = image.alt;
+    count.textContent = `${current + 1} of ${screenshots.length}`;
+  };
+  screenshots.forEach((link, index) =>
     link.addEventListener("click", (event) => {
       event.preventDefault();
       opener = link;
-      imageDialog.querySelector("img").src = link.href;
-      imageDialog.querySelector("img").alt = link.querySelector("img").alt;
-      imageDialog.querySelector("p").textContent =
-        link.querySelector("img").alt;
+      showImage(index);
       imageDialog.showModal();
     }),
   );
   imageDialog
+    .querySelector(".dialog-previous")
+    .addEventListener("click", () => showImage(current - 1));
+  imageDialog
+    .querySelector(".dialog-next")
+    .addEventListener("click", () => showImage(current + 1));
+  imageDialog.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const destinations = {
+      ArrowLeft: current - 1,
+      ArrowRight: current + 1,
+      Home: 0,
+      End: screenshots.length - 1,
+    };
+    if (Object.hasOwn(destinations, event.key)) {
+      event.preventDefault();
+      showImage(destinations[event.key]);
+    }
+  });
+  let gesture;
+  image.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.pointerType === "mouse") return;
+    gesture = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  });
+  image.addEventListener("pointerup", (event) => {
+    if (!gesture || event.pointerId !== gesture.id) return;
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    gesture = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5)
+      showImage(current + (dx < 0 ? 1 : -1));
+  });
+  image.addEventListener("pointercancel", () => {
+    gesture = null;
+  });
+  imageDialog
     .querySelector(".dialog-close")
     .addEventListener("click", () => imageDialog.close());
   imageDialog.addEventListener("click", (event) => {
-    if (event.target === imageDialog) imageDialog.close();
+    if (event.target !== imageDialog) return;
+    const bounds = imageDialog.getBoundingClientRect();
+    if (
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    )
+      imageDialog.close();
   });
-  imageDialog.addEventListener("close", () => opener?.focus());
+  imageDialog.addEventListener("close", () => {
+    gesture = null;
+    opener?.focus({ preventScroll: true });
+  });
 }

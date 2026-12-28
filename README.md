@@ -27,12 +27,14 @@ The local server serves the real stats endpoint and applies the Vercel browser s
 
 ## Design and behavior
 
-- The homepage features DAMN! Nation, a filterable Roblox collection, studio information, and both Discord communities.
-- The game library initially shows five games; genre filters and the expansion button reveal the rest. All eight remain accessible when JavaScript is disabled.
+- The homepage offers separate mobile and Roblox routes, direct store links, real DAMN! Nation gameplay screenshots, a filterable Roblox collection, studio information, and both Discord communities.
+- All eight Roblox games are visible by default, with genre filters and persistent Play labels for touch and keyboard users. The full library remains accessible when JavaScript is disabled.
 - Live stats are optional, fetched from the same-origin API, and never move cards while someone is browsing. Unavailable data falls back to “Free to play.” Refreshes pause in background tabs.
-- The mobile menu and native screenshot dialog support keyboard dismissal and restore focus. Reduced-motion preferences disable animations and smooth scrolling.
+- The mobile menu and native screenshot dialog support keyboard dismissal and restore focus. The screenshot viewer supports previous/next controls, arrow keys, Home/End, and touch swipes; descriptive captions accompany every image. Reduced-motion preferences disable animations and smooth scrolling.
 - Game artwork is served from `assets/images/` as optimized WebP. Original artwork remains in `uploads/`. Fonts and their licenses are local in `assets/fonts/`.
-- Edit page content in the relevant HTML file, shared styling in `assets/site.css`, and interactions in `assets/site.js`. Keep shared navigation/footer changes consistent across all four pages.
+- A compact download bar stays in reach after the DAMN! Nation hero while visitors browse gameplay and screenshots.
+- Studio copyright notices read 2027; third-party font license notices retain their original years.
+- Edit page content in the relevant HTML file, shared styling in `assets/site.css`, and interactions in `assets/site.js`. Keep shared navigation/footer changes consistent across all four pages. After changing CSS or JavaScript, refresh its `?v=` query in all four pages (the first ten SHA-256 characters of the file) so returning visitors receive the new release immediately.
 
 ## Browser security
 
