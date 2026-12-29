@@ -33,7 +33,7 @@ The local server serves the real stats endpoint and applies the Vercel browser s
 ## Design and behavior
 
 - The homepage offers separate mobile and Roblox routes, direct store links, real DAMN! Nation gameplay screenshots, a filterable Roblox collection, studio information, and both Discord communities.
-- All eight Roblox games are visible by default, with genre filters and persistent links for touch and keyboard users. Scrubby’s, Drain Simulator, and Fit Check have dedicated game pages and separate direct Play links. The full library remains accessible when JavaScript is disabled.
+- All six featured Roblox games are visible by default, with genre filters and persistent links for touch and keyboard users. Scrubby’s, Drain Simulator, and Fit Check have dedicated game pages and separate direct Play links. The full library remains accessible when JavaScript is disabled.
 - Live stats are optional, fetched from the same-origin API, and never move cards while someone is browsing. Unavailable data falls back to “Free to play.” Refreshes pause in background tabs.
 - The mobile menu and native screenshot dialog support keyboard dismissal and restore focus. The screenshot viewer supports previous/next controls, arrow keys, Home/End, and touch swipes; descriptive captions accompany every image. Reduced-motion preferences disable animations and smooth scrolling.
 - Game artwork is served from `assets/images/` as optimized WebP. Original artwork remains in `uploads/`. Fonts and their licenses are local in `assets/fonts/`.
@@ -65,12 +65,10 @@ References: [Vercel security headers](https://vercel.com/docs/cdn-security/secur
 |------|----------|-------|
 | DAMN! Nation | iOS / Android | [App Store](https://apps.apple.com/us/app/damn-nation/id6695727121) / [Google Play](https://play.google.com/store/apps/details?id=com.cursefreestudios.damnnation) |
 | DAMN! | PC (Steam wishlist) | [Steam](https://store.steampowered.com/app/1372650/DAMN/) |
-| DARN! | Roblox | [Play](https://www.roblox.com/games/130082403089609/DARN) |
 | Carpet Cleaning Simulator | Roblox | [Play](https://www.roblox.com/games/124374448373637/Carpet-Cleaning-Simulator) |
 | Drain Simulator | Roblox | [Play](https://www.roblox.com/games/90235969904609/Drain-Simulator) |
 | Window Cleaning Simulator | Roblox | [Play](https://www.roblox.com/games/77239838599215/Window-Cleaning-Simulator) |
 | Fit Check! Avatar Catalog Tycoon | Roblox | [Play](https://www.roblox.com/games/17015612954/Fit-Check-Avatar-Catalog-Tycoon) |
-| Chop Tycoon: Titan Attack | Roblox | [Play](https://www.roblox.com/games/139157826076327/Chop-Tycoon-Titan-Attack) |
 | Dress Maker Tycoon | Roblox | [Play](https://www.roblox.com/games/120459240368281/Dress-Maker-Tycoon) |
 | Barber Tycoon | Roblox | [Play](https://www.roblox.com/games/102534103997064/Barber-Tycoon) |
 

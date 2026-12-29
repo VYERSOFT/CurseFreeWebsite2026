@@ -422,9 +422,12 @@ p {
   height: 72px;
 }
 .stage-stamp span {
+  width: 75%;
   font-weight: 700;
   font-size: 0.65rem;
+  line-height: 1.15;
   letter-spacing: 0.1em;
+  text-align: center;
   color: #29121c;
 }
 .hero-foot {
@@ -1092,7 +1095,7 @@ p {
 }
 .game-universe {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
   gap: 32px;
   margin-top: 45px;
 }
