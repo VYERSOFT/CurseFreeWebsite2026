@@ -3,7 +3,6 @@ const GAMES = {
   drain: "10403437074",
   window: "10143340324",
   fitcheck: "5836185226",
-  titan: "10768426931",
   dressmaker: "10768378034",
   barber: "10771607144",
 };
