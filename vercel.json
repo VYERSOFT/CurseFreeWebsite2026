@@ -64,6 +64,17 @@
       "permanent": true
     },
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "curse-free-website2026.vercel.app"
+        }
+      ],
+      "destination": "https://www.cursefreestudios.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/damn/privacy",
       "destination": "/privacy/",
       "permanent": true
@@ -71,6 +82,41 @@
     {
       "source": "/damn/privacy/",
       "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/damn-nation/index.html",
+      "destination": "/damn-nation/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/index.html",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/delete-account/index.html",
+      "destination": "/delete-account/",
+      "permanent": true
+    },
+    {
+      "source": "/games/carpet-cleaning-simulator/index.html",
+      "destination": "/games/carpet-cleaning-simulator/",
+      "permanent": true
+    },
+    {
+      "source": "/games/drain-simulator/index.html",
+      "destination": "/games/drain-simulator/",
+      "permanent": true
+    },
+    {
+      "source": "/games/fit-check/index.html",
+      "destination": "/games/fit-check/",
       "permanent": true
     }
   ]
