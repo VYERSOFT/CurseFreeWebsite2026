@@ -8,7 +8,8 @@
     "build": "npm run check && npm test && node scripts/build.mjs",
     "sync": "node scripts/sync-site.mjs",
     "test": "node --test tests/*.test.cjs",
-    "check": "node --check assets/site.js && node --check api/roblox-stats.js && python3 scripts/check-site.py"
+    "health": "node scripts/health-check.mjs",
+    "check": "node --check assets/site.js && node --check api/roblox-stats.js && node --check scripts/health-check.mjs && python3 scripts/check-site.py"
   },
   "engines": {
     "node": "22.x"

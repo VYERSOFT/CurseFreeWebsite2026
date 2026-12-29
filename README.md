@@ -26,6 +26,7 @@ npm run sync   # Refresh asset versions and exact JSON-LD CSP hashes after editi
 npm run check  # JavaScript syntax, links, assets, SEO metadata, sitemap, and CSP
 npm test       # Stats API and gallery behavior
 npm run build  # Run all checks/tests, then prepare public files in dist/
+npm run health # Check the deployed homepage, stats API, security headers, and redirects
 ```
 
 The local server serves the real stats endpoint and applies the Vercel browser security headers, except HTTPS-only settings. It binds only to loopback and does not serve development files. Stop it with Ctrl+C.
@@ -37,6 +38,7 @@ The local server serves the real stats endpoint and applies the Vercel browser s
 - Live stats are optional, fetched from the same-origin API, and never move cards while someone is browsing. Unavailable data falls back to “Free to play.” Refreshes pause in background tabs.
 - The mobile menu and native screenshot dialog support keyboard dismissal and restore focus. The screenshot viewer supports previous/next controls, arrow keys, Home/End, and touch swipes; descriptive captions accompany every image. Reduced-motion preferences disable animations and smooth scrolling.
 - Game artwork is served from `assets/images/` as optimized WebP. Original artwork remains in `uploads/`. Fonts and their licenses are local in `assets/fonts/`.
+- Browsers load WOFF2 fonts (121,956 bytes combined), losslessly compressed from the retained TTF originals (327,720 bytes). Glyphs, character maps, horizontal metrics, and variable font axes were verified after conversion. No runtime font tooling or external font service is needed.
 - A compact download bar stays in reach after the DAMN! Nation hero while visitors browse gameplay and screenshots.
 - Studio copyright notices read 2027; third-party font license notices retain their original years.
 - Edit page content in the relevant HTML file, shared styling in `assets/site.css`, and interactions in `assets/site.js`. Keep shared navigation/footer changes consistent across all seven pages. After formatting edited files, run `npm run sync` to refresh asset versions and JSON-LD hashes. Validation fails if either is stale.
@@ -107,4 +109,8 @@ Deployed on Vercel via the VYERSOFT GitHub org. Pushes to `main` trigger a deplo
 
 The `Site checks` GitHub workflow runs on pull requests and pushes to `main`, with read-only repository permissions and commit-pinned actions. Dependabot checks those action pins monthly. The required check name for branch protection is `Site validation`; GitHub Actions has app ID 15368. Contributors should open a branch and pull request, wait for the checks, and merge only when they pass.
 
-The apex domain redirect is declared as a permanent redirect in `vercel.json`. Vercel's project-domain redirect must also use 308, because a domain-level redirect may take precedence. The intended edge rule matches `/api/roblox-stats`, limits each IP to 100 requests per 60 seconds, and returns 429 when exceeded. Manage and verify this rule in the project's Vercel Firewall; it is not enabled by adding this README entry.
+The apex domain uses a permanent 308 redirect to `www.cursefreestudios.com`, configured in both Vercel's project-domain settings and `vercel.json`. The public `curse-free-website2026.vercel.app` alias also redirects to the preferred host. Each public `index.html` URL redirects to its canonical directory URL; query parameters are preserved. CI verifies these redirect definitions.
+
+The published Vercel Firewall rule matches `/api/roblox-stats`, limits each IP to 100 requests per 60 seconds, and returns 429 when exceeded. This setting lives in Vercel, not in source code; verify it after moving the project to another account or hosting provider.
+
+The `Production health` workflow checks the live homepage, stats API, security headers, and representative redirects hourly, at minute 17, and supports manual runs. Each failed check retries twice before the workflow fails. It runs with read-only repository permissions and no secrets. GitHub scheduled jobs can be delayed and public-repository schedules can be disabled after inactivity, so this is a lightweight health check rather than a guaranteed real-time monitoring service. Failures appear in Actions; enable GitHub Actions failure notifications for the account that owns the schedule. Keep Vercel owner alerts and spend notifications enabled as well.

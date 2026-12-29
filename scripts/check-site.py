@@ -159,6 +159,14 @@ if f'Sitemap: {origin}/sitemap.xml' not in (root / 'robots.txt').read_text():
     errors.append('robots.txt must point to the canonical sitemap.')
 
 config = json.loads((root / 'vercel.json').read_text())
+for path in pages:
+    source = '/' + path.relative_to(root).as_posix()
+    destination = source.removesuffix('index.html')
+    if not any(r.get('source') == source and r.get('destination') == destination and r.get('permanent') is True for r in config.get('redirects', [])):
+        errors.append(f'Missing permanent index redirect: {source} -> {destination}')
+for host in ('cursefreestudios.com', 'curse-free-website2026.vercel.app'):
+    if not any(r.get('source') == '/:path*' and r.get('destination') == origin + '/:path*' and r.get('permanent') is True and {'type': 'host', 'value': host} in r.get('has', []) for r in config.get('redirects', [])):
+        errors.append(f'Missing canonical-host redirect for {host}.')
 csp = next(h['value'] for h in config['headers'][0]['headers'] if h['key'] == 'Content-Security-Policy')
 actual_hashes = set(re.findall(r"'sha256-[^']+'", csp))
 if actual_hashes != expected_hashes:
